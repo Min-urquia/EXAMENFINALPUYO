@@ -1,3 +1,4 @@
+// Catálogo inicial de productos que utilizan las páginas de inicio y menú.
 export const menu = [
   {
     id: 1,

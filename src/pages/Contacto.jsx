@@ -1,3 +1,4 @@
+// Página informativa con los canales de atención y el horario del restaurante.
 export default function Contacto() {
   return (
     <section className="seccion contacto">

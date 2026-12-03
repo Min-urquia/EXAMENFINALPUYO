@@ -1,3 +1,4 @@
+// Presenta el historial de pedidos y permite actualizar el estado de cada uno.
 export default function Pedidos({ pedidos, cambiarEstado }) {
   return (
     <section className="seccion">
@@ -6,6 +7,7 @@ export default function Pedidos({ pedidos, cambiarEstado }) {
         Consulta y actualiza el estado de cada pedido.
       </p>
 
+      {/* Indica que todavía no hay pedidos o muestra una tarjeta por cada pedido. */}
       {pedidos.length === 0 ? (
         <div className="vacio">
           <span aria-hidden="true">📋</span>
@@ -38,6 +40,7 @@ export default function Pedidos({ pedidos, cambiarEstado }) {
                 <strong>Pago:</strong> {pedido.pago}
               </p>
               <ul>
+                {/* Detalla los productos y cantidades incluidos en este pedido. */}
                 {pedido.productos.map((producto) => (
                   <li key={producto.id}>
                     {producto.nombre} × {producto.cantidad}
@@ -49,6 +52,7 @@ export default function Pedidos({ pedidos, cambiarEstado }) {
                 <label className="sr-only" htmlFor={`estado-${pedido.numero}`}>
                   Estado del pedido {String(pedido.numero).slice(-6)}
                 </label>
+                {/* Comunica al componente principal el nuevo estado seleccionado. */}
                 <select
                   id={`estado-${pedido.numero}`}
                   value={pedido.estado}

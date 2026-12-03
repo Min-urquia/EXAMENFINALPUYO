@@ -1,6 +1,7 @@
 import {Link} from "react-router-dom";
 import styles from './Navbar.module.css'
 
+// Barra de navegación con enlaces a las rutas configuradas con React Router.
 function Navbar(){
     return(
         <nav className={styles.navbar}>

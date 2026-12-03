@@ -7,8 +7,11 @@ import Carrito from "./pages/Carrito";
 import Pedidos from "./pages/Pedidos";
 import Contacto from "./pages/Contacto";
 
+// Lista las páginas que aparecen como enlaces en la barra de navegación.
 const paginas = ["Inicio", "Menú", "Pedidos", "Contacto"];
 
+// Lee los pedidos guardados en el navegador.
+// Si no existe el dato o está dañado, comienza con una lista vacía.
 function leerPedidosGuardados() {
   try {
     return JSON.parse(localStorage.getItem("pedidosRestaurante")) || [];
@@ -18,17 +21,24 @@ function leerPedidosGuardados() {
 }
 
 export default function App() {
+  // Estado de categoría seleccionada en la página del menú.
   const [categoria, setCategoria] = useState("Todos");
+  // Productos agregados al carrito y la cantidad de unidades de cada uno.
   const [carrito, setCarrito] = useState([]);
+  // Nombre de la página que debe mostrarse actualmente.
   const [vista, setVista] = useState("Inicio");
+  // Historial de pedidos recuperado desde el almacenamiento local.
   const [pedidos, setPedidos] = useState(leerPedidosGuardados);
+  // Mensaje temporal que se muestra al usuario en la interfaz.
   const [mensaje, setMensaje] = useState("");
 
+  // Suma todas las unidades del carrito para mostrar el contador superior.
   const cantidadProductos = carrito.reduce(
     (total, producto) => total + producto.cantidad,
     0
   );
 
+  // Agrega un producto nuevo o incrementa su cantidad si ya está en el carrito.
   function agregar(producto) {
     setCarrito((actual) => {
       const existe = actual.find((item) => item.id === producto.id);
@@ -46,6 +56,7 @@ export default function App() {
     setMensaje("");
   }
 
+  // Modifica la cantidad de un producto y elimina los elementos que llegan a cero.
   function cambiarCantidad(id, cambio) {
     setCarrito((actual) =>
       actual
@@ -58,6 +69,7 @@ export default function App() {
     );
   }
 
+  // Actualiza el estado de pedidos y los conserva en localStorage.
   function guardarPedidos(pedidosActualizados) {
     setPedidos(pedidosActualizados);
     localStorage.setItem(
@@ -66,6 +78,7 @@ export default function App() {
     );
   }
 
+  // Valida el carrito, calcula el total y registra un nuevo pedido.
   function confirmarPedido(datosCliente) {
     if (carrito.length === 0) {
       setMensaje("Agrega productos antes de confirmar.");
@@ -93,6 +106,7 @@ export default function App() {
     setVista("Pedidos");
   }
 
+  // Busca un pedido por su número y reemplaza únicamente su estado.
   function cambiarEstado(numero, estado) {
     const pedidosActualizados = pedidos.map((pedido) =>
       pedido.numero === numero ? { ...pedido, estado } : pedido
@@ -100,11 +114,13 @@ export default function App() {
     guardarPedidos(pedidosActualizados);
   }
 
+  // Cambia la página visible y limpia los mensajes anteriores.
   function cambiarVista(pagina) {
     setVista(pagina);
     setMensaje("");
   }
 
+  // Asocia cada nombre de página con el componente que debe renderizarse.
   const paginaActual = {
     Inicio: (
       <Inicio

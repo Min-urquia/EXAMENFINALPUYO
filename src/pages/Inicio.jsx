@@ -1,8 +1,10 @@
 import Producto from "../components/Producto";
 
+// Página de bienvenida: presenta el restaurante y algunos productos destacados.
 export default function Inicio({ menu, agregar, irAlMenu }) {
   return (
     <>
+      {/* Sección principal con acceso directo al menú y una imagen destacada. */}
       <section className="hero">
         <div className="hero-text">
           <span className="etiqueta">SABOR QUE ENAMORA</span>
@@ -25,6 +27,7 @@ export default function Inicio({ menu, agregar, irAlMenu }) {
         />
       </section>
 
+      {/* Muestra los tres primeros productos del menú como favoritos. */}
       <section className="seccion">
         <h2>Los favoritos de la casa</h2>
         <p className="subtitulo">Los sabores que nuestros clientes aman.</p>
